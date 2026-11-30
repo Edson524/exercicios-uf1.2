@@ -2,7 +2,8 @@
     variaveis:
        - let
        - cost
-*/
+
+
 let nome = "Edson"; //string
 let idade = 21; //number
 let estaPresente = true; //boolean
@@ -195,7 +196,11 @@ while (totalPoupado <= precoMoinho){
 
 b}
 
+
+
 // FUNÇÕES
+
+
 
 function saudar(){
     console.log("ola, bem vindo ao cafe Morabeza");
@@ -284,3 +289,39 @@ console.log(alunos);
 for (let i = 0; i < alunos.length; i++){
     console.log(alunos[i]);
 }
+
+*/
+
+const estado = document.querySelector("#estado");
+
+const selo = document.querySelector("#selo");
+
+const hora = new Date().getHours();
+
+const aberto = hora >= 7 && hora < 20;
+
+if (aberto) {
+  estado.textContent = `Estamos abertos: sao ${hora} e fechamos as 20 horas`;
+  estado.classList.add("aberto");
+  selo.src = "../img/aberto.svg";
+  selo.alt = "Selo aberto";
+} else {
+  estado.textContent = `Estamos fechados: sao ${hora} e abrimos as 7 horas`;
+  estado.classList.add("fechado");
+  selo.src = "../img/fechado.svg";
+  selo.alt = "Selo Fechado";
+}
+
+selo.hidden = false;
+
+const menu = document.querySelector("#lista-menu");
+
+const itemMenu = document.createElement("li")
+itemMenu.textContent = "Cafe Expresso"
+menu.appendChild(itemMenu);
+
+const itemMenu2 = document.createElement("li")
+itemMenu2.textContent = "Cafe "
+menu.appendChild(itemMenu2);
+
+
