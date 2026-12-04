@@ -1,5 +1,6 @@
+
 /* ==========================================================================
-   Café Morabeza: estilos (já prontos; hoje só escrevemos JavaScript)
+   Café Morabeza: estilos da aula 7 (já prontos; hoje só escrevemos JavaScript)
    ========================================================================== */
 
 :root {
@@ -131,8 +132,9 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
+  padding: 10px 8px;
   border-bottom: 1px dashed var(--cor-borda);
+  border-radius: 8px;
 }
 
 .produto:last-child {
@@ -181,13 +183,224 @@ body {
 }
 
 .talao li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0;
   border-bottom: 1px dashed var(--cor-borda);
+}
+
+.linha-texto {
+  margin-right: auto;
   font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
 }
 
+.fecho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .total {
-  margin-bottom: 0;
+  margin: 0;
   font-size: 1.2rem;
-  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 6: botões, pesquisa e ajuda
+   -------------------------------------------------------------------------- */
+
+.botao {
+  padding: 6px 14px;
+  border: 2px solid var(--cor-cafe);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cor-cafe);
+  cursor: pointer;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: #4a2a14;
+  background-color: #4a2a14;
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 2px;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.botao-pequeno {
+  width: 2.2em;
+  padding: 0;
+}
+
+.botao-secundario {
+  color: var(--cor-cafe);
+  background-color: transparent;
+}
+
+.botao-secundario:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.pesquisa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pesquisa label {
+  font-weight: 600;
+}
+
+.pesquisa input {
+  flex: 1;
+  min-width: 12em;
+  padding: 6px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pesquisa input:focus {
+  border-color: var(--cor-cafe);
+  outline: none;
+}
+
+.ajuda {
+  color: var(--cor-suave);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   Aula 7: o formulário das reservas
+   -------------------------------------------------------------------------- */
+
+.formulario {
+  display: grid;
+  gap: 4px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 16px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 8px 10px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: #ffffff;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--cor-cafe);
+  outline: 3px solid var(--cor-aviso);
+  outline-offset: 1px;
+}
+
+/* Um campo com aria-invalid="true" fica vermelho */
+.campo [aria-invalid="true"] {
+  border-color: var(--cor-fechado);
+  background-color: #fff1f2;
+}
+
+.erro {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--cor-fechado);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo .ajuda {
+  margin: 0 0 1.5em;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcao input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-cafe);
+}
+
+.opcao label {
+  font-weight: 400;
+}
+
+.sinal {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.formulario .botao {
+  justify-self: start;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+}
+
+.mensagem {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: var(--cor-aberto);
+}
+
+.reservas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservas li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.reserva-texto {
+  margin-right: auto;
+}
+
+.reserva-texto small {
+  display: block;
+  color: var(--cor-suave);
 }
