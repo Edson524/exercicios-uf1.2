@@ -10,7 +10,7 @@ Os ficheiros de que precisam estão na pasta [`avaliacao-intermedia/`](./avaliac
 
 ## Regras
 
-1. O trabalho é **individual**. Podem consultar os vossos guias, as vossas fichas e o MDN. Não podem falar com colegas nem usar ferramentas de inteligência artificial.
+1. O trabalho é **individual**. Podem consultar os vossos guias, as vossas fichas e o MDN. 
 2. Escrevem **só JavaScript**, no `js/script.js`. O HTML e o CSS já estão prontos:
    - **não mudem os `id`** do HTML nem tirem o `novalidate` do formulário (a correção usa esses `id`);
    - podem acrescentar classes ou mudar o CSS, mas não é avaliado.
