@@ -1,0 +1,43 @@
+# Resolução — A Tabuada e o Mealheiro
+
+## Missão 1 — Sigam o ciclo
+
+Resultados da consola, por ordem:
+
+1. `0, 1, 2`
+2. `10, 7, 4, 1`
+3. `81` (1 → 3 → 9 → 27 → 81)
+4. `1, 2, 3` (o break termina o ciclo)
+5. `1, 2, 4, 5` (o continue salta os múltiplos de 3)
+
+Cada valor de uma sequência aparece numa linha separada.
+
+## Missão 2 — Tabuada
+
+Ver scripts/tabuada.js. Para 7, a soma é 385 e os resultados pares são 14, 28, 42, 56 e 70.
+
+## Missão 3 — Mealheiro
+
+Ver scripts/mealheiro.js. Para 9000 escudos e 300 por dia, os totais semanais são 2600, 5200 e 7800. No dia 25 chegam a 9000 escudos.
+
+## Missão 4 — Relatório
+
+1. **for ou while:** Na tabuada sabemos que são dez repetições. No mealheiro não sabemos antecipadamente quantos dias serão necessários, por isso usamos while até atingir o objetivo.
+2. **do...while:** Executa a pergunta pelo menos uma vez e volta a perguntar enquanto a resposta for inválida.
+3. **return:** mostrarTabuada escreve na consola; somarTabuada devolve um valor que pode ser guardado ou usado noutra conta. Devemos devolver quando o resultado precisa de ser reutilizado.
+4. **Ciclo infinito:** Cancelar devolve null, que Number converte em 0. Sem tratar Cancelar, o ciclo continuaria a perguntar porque 0 não é positivo.
+5. **Âmbito:** Não. total foi declarada com let dentro da função e só existe nesse âmbito.
+
+## Bónus
+
+Ver scripts/bonus.js. Só palpites válidos contam como tentativas.
+
+## Git (executar no repositório próprio)
+
+```bash
+git add .
+git commit -m "Ficha 3: tabuada e mealheiro"
+git push
+```
+
+O envio para o GitHub ainda não foi efetuado.
