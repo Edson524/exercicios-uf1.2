@@ -1,8 +1,7 @@
-
- // ==========================================================================
- // Avaliação Intermédia: Inscrição no Passeio à Cidade Velha
- // Nome do formando: Edson Monteiro
- // ==========================================================================
+// ==========================================================================
+// Avaliação Intermédia: Inscrição no Passeio à Cidade Velha
+// Nome do formando: Edson Monteiro
+// ==========================================================================
 
 function hojeEmTexto() {
   return new Date().toISOString().slice(0, 10);
@@ -205,8 +204,7 @@ function calcularPreco() {
   }
 
   let preco =
-    quantidadeAdultos * PRECO_ADULTO +
-    quantidadeCriancas * PRECO_CRIANCA;
+    quantidadeAdultos * PRECO_ADULTO + quantidadeCriancas * PRECO_CRIANCA;
 
   // desconto se tem 5 ou mas pessoas
   if (quantidadeAdultos + quantidadeCriancas >= 5) {
@@ -229,8 +227,7 @@ function atualizarPreco() {
 
 // funcao pa conta caracteres
 function atualizarContador() {
-  contador.textContent =
-    comentarios.value.length + "/200 caracteres";
+  contador.textContent = comentarios.value.length + "/200 caracteres";
 }
 
 // funcao pa mostra lista de inscricoes
@@ -243,8 +240,7 @@ function mostrarInscricoes() {
 
     const item = document.createElement("li");
 
-    const quantidadePessoas =
-      inscricao.adultos + inscricao.criancas;
+    const quantidadePessoas = inscricao.adultos + inscricao.criancas;
 
     item.textContent =
       inscricao.nome +
@@ -287,7 +283,7 @@ const campos = [
   { campo: campoCriancas, validar: validarCriancas },
   { campo: pontoDeEncontro, validar: validarPontoDeEncontro },
   { campo: comentarios, validar: validarComentarios },
-  { campo: termos, validar: validarTermos }
+  { campo: termos, validar: validarTermos },
 ];
 
 // eventos blur e input pa cada campo
@@ -359,7 +355,7 @@ form.addEventListener("submit", (evento) => {
     criancas: Number(campoCriancas.value),
     encontro: pontoDeEncontro.value,
     comentarios: comentarios.value,
-    total: calcularPreco()
+    total: calcularPreco(),
   };
 
   // guarda objeto na array
@@ -370,9 +366,7 @@ form.addEventListener("submit", (evento) => {
 
   // mostra mensagem de sucesso
   mensagem.textContent =
-    "Obrigado, " +
-    inscricao.nome +
-    "! A inscrição foi registada.";
+    "Obrigado, " + inscricao.nome + "! A inscrição foi registada.";
 
   // limpa formulario
   form.reset();

@@ -1,103 +1,123 @@
 const MAXIMO_PESSOAS = 8;
 const PESSOAS_COM_SINAL = 5;
 const SINAL_POR_PESSOA = 200;
-const MAXIMOS_OBSERVACOES = 150;
-
+const MAXIMO_OBSERVACOES = 150;
+const reservas = [];
+//================================================================================================
 const formulario = document.querySelector("#reserva");
 const campoNome = document.querySelector("#nome");
-const campoEmail = document.querySelector("#email");
 const campoTelefone = document.querySelector("#telefone");
 const campoData = document.querySelector("#data");
+const campoHora = document.querySelector("#hora");
 const campoNumeroPessoas = document.querySelector("#pessoas");
+const campoEmail = document.querySelector("#email");
 const campoObservacoes = document.querySelector("#observacoes");
 const campoAceito = document.querySelector("#aceito");
-const campoHora = document.querySelector("#hora");
-
+//================================================================================================
 const textoSinal = document.querySelector("#sinal");
 const contador = document.querySelector("#contador");
 const mensagem = document.querySelector("#mensagem");
 const listaReservas = document.querySelector("#lista-reservas");
 const semReservas = document.querySelector("#sem-reservas");
-
-formulario.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-
-  console.log(`Nome: ${campoNome.value}`);
-});
+//==============================Validacao=Do=Nome===================================================
 
 function validarNome(nome) {
   if (nome.trim().length < 3) {
-    return "O nome deve ter pelo menos 3 caracteres.";
+    return "Nome Invalido!!! Insira um nome e tente Novamente";
   }
   return "";
 }
 
-function validarTelefone(telefone) {
-  if (telefone.trim().length != 7) {
-    return "Telefone ivalido! O numero deve conter 7 digitos";
+//==============================Validacao=Do=Nº=de=Telefone==========================================
+
+function validarTelefone(Telefone) {
+  if (Telefone.trim().length !== 7) {
+    return `Telefone Invalido!!! O Nº de telefone deve conter 7 dígitos`;
   }
+  return "";
 }
 
-function validarEmail(valor) {
-  const email = emailInserido.trim().toLowerCase();
+//==============================Validacao=Do=Email=======================================================
 
+function validarEmail(emailInsirido) {
+  const email = emailInsirido.trim().toLowerCase();
   if (email === "") {
-    return "";
+    return;
   }
   const arroba = email.indexOf("@");
 
   if (arroba < 1 || arroba === email.length - 1 || email.includes(" ")) {
-    return "Escreva um email Valido. E.g.: examplo@exemplo.com";
+    return `"Insira um email Válido. Ex: "examplo@exemplo.com"`;
   }
+  return "";
 }
+
+//==============================Validacao=Da=Data======================================================
+
 function hojeEmTexto() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function validarData(valor) {
-  if (valor === "") {
+function validarData() {
+  if (data === "") {
     return "";
   }
   if (data < hojeEmTexto()) {
-    return "Escolha uma data apartir da data de hoje";
-  }
-  return "";
-}
-function validarHora(valor) {
-  if (hora === "") {
-    return "escolha a hora";
+    return `A não ser que tenhas uma máquina do tempo, escolha uma data apartir de hoje!!!`;
   }
   return "";
 }
 
-function numeroDePesoasValido(numero) {
-  if (numero < 1 || numero > MAXIMO_PESSOAS) {
-    return `O numero de pessoas deve ser entre 1 e ${MAXIMO_PESSOAS}`;
+//==============================Validacao=Da=Hora====================================================
+
+function validarHora(hora) {
+  if (hora === "") {
+    return "Escolha a hora!";
   }
   return "";
 }
+
+//==============================Validacao=Do=Nº=Maximo=de=Pessoas====================================
+
+function numeroDePessoasValido(numero) {
+  if (numero < 1 || numero > MAXIMO_PESSOAS || Number.isNaN(numero)) {
+    return `O Nº de pessoas deve estar entre 1 e ${MAXIMO_PESSOAS}`;
+  }
+  return "";
+}
+
+//==============================Validacao=Da=Observacao====================================================
 
 function observacoesValidas(observacoes) {
-  if (observacoes.length > MAXIMOS_OBSERVACOES) {
-    return `As pbservacoes excedem o limite de ${MAXIMOS_OBSERVACOES} caracteres`;
+  if (observacoes.length > MAXIMO_OBSERVACOES) {
+    return `As observacoes excedem o limite de ${MAXIMO_OBSERVACOES} caracteres.`;
   }
   return "";
 }
 
-function validaAceite() {
+/*
+const campoobservacoes = document.querySelector("#observacoes");
+const paragrafoContador = document.querySelector("#contador");
+
+
+campoComentarios.addEventListener("input", () => {
+    const tamanhoAtual = campoComentarios.value.length;
+    paragrafoContador.textContent = `${tamanhoAtual}/150 caracteres`;
+}); */
+
+//==============================Validacao=Da=Aceitação====================================================
+
+function validarAceite() {
   if (!campoAceito.checked) {
-    return `Para
-    enviar esta reserva deve aceitar os termos.`;
+    return `Para enviar esta reserva deve aceitar os termos!!!`;
   }
   return "";
 }
-
+//=========================================================================================================
 function erroDoCampo(campo) {
   switch (campo.id) {
     case "nome":
       return validarNome(campo.value);
-    case "email":
-      return validarEmail(campo.value);
     case "telefone":
       return validarTelefone(campo.value);
     case "data":
@@ -105,39 +125,47 @@ function erroDoCampo(campo) {
     case "hora":
       return validarHora(campo.value);
     case "pessoas":
-      return numeroDePesoasValido(parseInt(campo.value));
+      return numeroDePessoasValido(campo.value);
+    case "email":
+      return validarEmail(campo.value);
     case "observacoes":
       return observacoesValidas(campo.value);
     case "aceito":
-      return validaAceite();
+      return validarAceite(campo.value);
     default:
       return "";
   }
 }
 
+//==========================================================================================================
+
 function validarCampo(campo) {
   const erro = erroDoCampo(campo);
   const paragrafoErro = document.querySelector(`#erro-${campo.id}`);
 
+  console.log(`${campo.id}`);
+
   paragrafoErro.textContent = erro;
 
   if (erro === "") {
-    campo.removeAtribute("area-ivalid");
+    campo.removeAttribute("area-invalid");
     return true;
   }
-  campo.setAtribute("area-ivalid", "true");
+  campo.setAttribute("area-invalid", true);
   return false;
 }
 
+//==========================================================================================================
+
 const camposValidados = [
-  campoAceito,
-  campoData,
-  campoEmail,
-  campoHora,
   campoNome,
-  campoNumeroPessoas,
-  campoObservacoes,
   campoTelefone,
+  campoData,
+  campoHora,
+  campoNumeroPessoas,
+  campoEmail,
+  campoObservacoes,
+  campoAceito,
 ];
 
 function validarFormulario() {
@@ -148,6 +176,7 @@ function validarFormulario() {
       break;
     }
   }
+
   if (primeiroErrado) {
     primeiroErrado.focus();
     return false;
@@ -158,8 +187,79 @@ function validarFormulario() {
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
 
-  if (!validarFormulario()){
-    return ;
+  if (!validarFormulario()) {
+    return;
   }
-  console.log(" formulario enviado com sucesso ")
-})
+  guardarReservas();
+  console.log("Formulario enviado com Sucesso!!!");
+});
+
+function calcularSinal(numeroPessoas) {
+  if (Number(numeroPessoas) >= PESSOAS_COM_SINAL) {
+    const sinal = Number(numeroPessoas) * SINAL_POR_PESSOA;
+    return sinal;
+  }
+  return 0;
+}
+
+function atualizarSinal() {
+  if (numeroDePessoasValido(campoNumeroPessoas.value) !== "") {
+    textoSinal.textContent = "-";
+    return;
+  }
+  textoSinal.textContent = calcularSinal(campoNumeroPessoas.value);
+  return;
+}
+campoNumeroPessoas.addEventListener("input", atualizarSinal);
+
+//==========================================================================================================
+
+function guardarReservas() {
+  const numPessoas = Number(campoNumeroPessoas.value);
+  const reserva = {
+    nome: campoNome.value.trim(),
+    telefone: campoTelefone.value.trim(),
+    data: campoData.value,
+    hora: campoHora.value,
+    numPessoas: numPessoas,
+    email: campoEmail.value.trim(),
+    observacoes: campoObservacoes.value.trim(),
+    sinal: calcularSinal(numPessoas),
+  };
+
+  reservas.push(reserva);
+  desenharReservas();
+  limparFormulario();
+}
+
+function limparFormulario() {
+  formulario.reset();
+}
+function formatarData(data) {
+  return `${data.slice(8, 10)}/${data.slice(5, 7)}/${data.slice(0, 4)}`;
+  {
+  }
+}
+console.log(formatarData("2024-06-15")); // Saída: "15/06/2024"
+
+function criarItemReservas(reserva) {
+  const item = document.createElement("li");
+
+  const palavrasPessoas = reserva.numPessoas === 1 ? "pessoa" : "pessoas";
+  const texto = document.createElement("span");
+  texto.className = "reserva-texto";
+  texto.textContent;
+  texto.textContent = `${formatarData(reserva.data)} - ${reserva.hora} : ${reserva.nome} (${reserva.numPessoas} ${palavrasPessoas})`;
+  if (reserva.Observacoes !== "") {
+    const notas = document.createElement("small");
+    notas.textContent = reserva.observacoes;
+    item.appendChild(notas);
+  }
+}
+function desenharReservas() {
+  listaReservas.innerHTML = "";
+  for (const reserva of reservas) {
+    listaReservas.append(criarItemReservas(reserva));
+  }
+  semReserva.hidden = reservas.length > 0;
+}
